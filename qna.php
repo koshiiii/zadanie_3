@@ -40,20 +40,13 @@
         </div>
       </div>
     </section>
-      <section class="container">
-      <div class="accordion">
-        <div class="question">Otázka 1</div>
-        <div class="answer">Odpoveď 1</div>
-      </div>
-      <div class="accordion">
-        <div class="question">Otázka 2</div>
-        <div class="answer">Odpoveď 2</div>
-      </div>
-      <div class="accordion">
-        <div class="question">Otázka 3</div>
-        <div class="answer">Odpoveď 3</div>
-      </div>
-    </section>
+      <section class = "container">
+        <?php include "otazky.php"; ?>
+        <?php for ($i = 0; $i < count($otazky); $i++) { ?>
+            <div class = "accordion">
+              <div class = "question"><?php echo $otazky[$i]; ?> </div>
+              <div class = "answer"><?php echo $odpovede[$i]; ?> </div>
+        <?php } ?>
     </section>
   </div>
   </main>
@@ -82,7 +75,7 @@
        </div>
     </div>
     <div class="row">
-      Created and designed by Lívia
+      Created and designed by Tomáš
     </div>
   </footer>
 <script src="js/accordion.js"></script>
