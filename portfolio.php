@@ -1,3 +1,44 @@
+<?php
+function generatePortfolio($dir, $itemsPerRow = 4, $dataFile = "data/datas.json") {
+    $dir = rtrim($dir, "/");
+    $files = glob($dir . "/portfolio*.jpg");
+    if ($files === false || count($files) === 0) {
+        return;
+    }
+
+    sort($files, SORT_NATURAL | SORT_FLAG_CASE);
+
+    $text = [];
+    if (is_readable($dataFile)) {
+        $json = file_get_contents($dataFile);
+        $data = json_decode($json, true);
+        if (is_array($data) && isset($data["text_portfolio"]) && is_array($data["text_portfolio"])) {
+            $text = $data["text_portfolio"];
+        }
+    }
+
+    $count = count($files);
+    for ($i = 0; $i < $count; $i++) {
+        if ($i % $itemsPerRow === 0) {
+            echo '<div class="row">';
+        }
+
+        $file = $files[$i];
+        $filename = basename($file);
+        $label = $text[$filename] ?? ("Web stránka " . ($i + 1));
+        $safeLabel = htmlspecialchars($label, ENT_QUOTES, "UTF-8");
+        $safeFile = htmlspecialchars($file, ENT_QUOTES, "UTF-8");
+
+        echo '<div class="col-25 portfolio text-white text-center" style="background-image: url(\'' . $safeFile . '\');">';
+        echo $safeLabel;
+        echo '</div>';
+
+        if ($i % $itemsPerRow === $itemsPerRow - 1 || $i === $count - 1) {
+            echo '</div>';
+        }
+    }
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
     <head>
@@ -20,34 +61,7 @@
                 </div>
             </section>
               <section class="container">
-                <div class="row">
-                  <div class="col-25 portfolio text-white text-center" id="portfolio-1">
-                      Web stránka 1
-                  </div>
-                    <div class="col-25 portfolio text-white text-center" id="portfolio-2">
-                        Web stránka 2
-                    </div>
-                    <div class="col-25 portfolio text-white text-center" id="portfolio-3">
-                        Web stránka 3
-                    </div>
-                    <div class="col-25 portfolio text-white text-center" id="portfolio-4">
-                        Web stránka 4
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-25 portfolio text-white text-center" id="portfolio-5">
-                        Web stránka 5
-                    </div>
-                    <div class="col-25 portfolio text-white text-center" id="portfolio-6">
-                        Web stránka 6
-                    </div>
-                    <div class="col-25 portfolio text-white text-center" id="portfolio-7">
-                        Web stránka 7
-                    </div>
-                    <div class="col-25 portfolio text-white text-center" id="portfolio-8">
-                        Web stránka 8
-                    </div>
-                </div>
+                <?php generatePortfolio("img"); ?>
             </section>   
 
         </main>
